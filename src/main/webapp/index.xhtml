@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Início</title>
+</h:head>
+ 
+<h:body styleClass="body"
+        style="
+            background-color: white;
+        "
+>
+
+    <h:form>
+
+        <p:panel
+                header="Sistema de Vendas"
+                styleClass="panel-buttons"
+                style="
+                    text-align: center;
+                    align-items: center;
+                    width: 70%;
+                    position: absolute;
+                    left: 15%;
+                "
+        >
+            <p:commandButton value="Vendas"
+                             styleClass="btn-menu"
+                             action="/pages/venda/vendas.xhtml?faces-redirect=true"
+                             style="
+                             font-weight: bold;
+                             border-radius: 5px;
+                             border-color: black;
+                            "
+            />
+
+            <p:commandButton value="Produtos"
+                             styleClass="btn-menu"
+                             action="/pages/produto/produtos.xhtml?faces-redirect=true"
+                             style="
+                             font-weight: bold;
+                             border-radius: 5px;
+                             border-color: black;
+                             margin-left: 10px;
+                             margin-right: 10px;
+                             margin-height: 2px;
+                            "
+            />
+
+            <p:commandButton value="Cliente"
+                             styleClass="btn-menu"
+                             action="/pages/cliente/clientes.xhtml?faces-redirect=true"
+                             style="
+                             font-weight: bold;
+                             border-radius: 5px;
+                             border-color: black;
+                             "
+            />
+        </p:panel>
+
+    </h:form>
+
+</h:body>
+</html>

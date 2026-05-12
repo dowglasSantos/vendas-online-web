@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Clientes</title>
+</h:head>
+
+<h:body>
+    <p  style="font-size: 28px;
+        font-family: Sans-serif;
+        text-align:center;
+        font-weight: bold;
+       "
+
+    >Produtos</p>
+
+    <h:form id="formAdd">
+
+        <h:panelGroup
+                layout="block"
+                style="
+                    margin-top:20px;
+                    width: 100%;
+                    text-align: center;
+                    padding-top: 20px;
+                    padding-bottom: 20px;
+                    display: flex;
+                    justify-content: space-around;
+                "
+
+        >
+
+            <p:inputText
+                    value="#{produtoBean.produto.nome}"
+                    placeholder="Nome do produto"/>
+            <br/><br/>
+
+            <p:inputText
+                    value="#{produtoBean.produto.descricao}"
+                    placeholder="Descrição do produto"/>
+            <br/><br/>
+
+            <p:inputText
+                    value="#{produtoBean.produto.preco}"
+                    placeholder="Preço do produto">
+                <f:convertNumber locale="pt_BR" />
+            </p:inputText>
+            <br/><br/>
+
+            <p:commandButton value="Salvar"
+                             action="#{produtoBean.salvar}"
+                             update="@form :formTabela"/>
+
+        </h:panelGroup>
+
+    </h:form>
+
+    <h:form id="formTabela">
+
+        <p:dataTable
+                value="#{produtoBean.produtos}"
+                var="p"
+                style="
+                width: 100%;
+            "
+        >
+
+            <p:column headerText="Nome">
+                #{p.nome}
+            </p:column>
+
+            <p:column headerText="descrição">
+                #{p.descricao}
+            </p:column>
+
+            <p:column headerText="preço">
+                #{p.preco}
+            </p:column>
+
+            <p:column headerText="">
+
+                <p:commandButton value="Editar"
+                                 action="#{produtoBean.selecionarParaEditar(p)}"
+                                 update=":formEdit"/>
+
+                <p:commandButton
+                        value="Excluir"
+                        action="#{produtoBean.deletar(p)}"
+                        update="formTabela"
+                        onclick="return confirm('Tem certeza que deseja excluir?')"
+                        style="
+                        margin-left: 10px;
+                    "
+                />
+
+            </p:column>
+
+        </p:dataTable>
+    </h:form>
+
+    <h:form id="formEdit">
+
+        <h:panelGroup rendered="#{produtoBean.produtoSelecionado != null}" layout="block" style="margin-top:20px;">
+
+            <h3 style="font-size: 28px;
+                font-family: Sans-serif;
+                text-align:center;
+                font-weight: bold;"
+            >Editar Produto</h3>
+
+            <p:inputText value="#{produtoBean.produtoSelecionado.nome}"
+                         placeholder="Nome"/>
+            <br/><br/>
+
+            <p:inputText value="#{produtoBean.produtoSelecionado.descricao}"
+                         placeholder="Descrição"/>
+            <br/><br/>
+
+            <p:inputText value="#{produtoBean.produtoSelecionado.preco}"
+                         placeholder="Preço"/>
+            <br/><br/>
+
+            <p:commandButton value="Salvar"
+                             action="#{produtoBean.atualizar}"
+                             update=":formTabela :formEdit"/>
+
+        </h:panelGroup>
+
+    </h:form>
+</h:body>
+</html>

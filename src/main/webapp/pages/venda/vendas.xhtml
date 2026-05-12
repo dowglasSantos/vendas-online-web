@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Clientes</title>
+</h:head>
+
+<h:body>
+    <h3 style="font-size: 28px;
+                font-family: Sans-serif;
+                text-align:center;
+                font-weight: bold;"
+    >Realizar Venda</h3>
+
+    <h:form id="formAddCliente">
+        <h:panelGroup layout="block"
+                      style="
+                        margin-top:20px;
+                        width: 100%;
+                        text-align: center;
+                        padding-top: 20px;
+                        padding-bottom: 20px;
+                        display: flex;
+                        justify-content: space-around;
+                      "
+        >
+            <p:inputText placeholder="Nome do Cliente" value="#{vendaBean.cliente.nome}"/>
+            <br/><br/>
+
+            <p:inputText placeholder="Email do Cliente" value="#{vendaBean.cliente.email}"/>
+            <br/><br/>
+
+            <p:inputText placeholder="ID Produto" value="#{vendaBean.idProduto}"/>
+            <br/><br/>
+
+            <p:inputText placeholder="Valor da Venda" value="#{vendaBean.valorVendido}"/>
+            <br/><br/>
+
+
+            <p:commandButton value="Salvar"
+                             action="#{vendaBean.salvar}"
+                             update=":formList :formAddCliente"/>
+
+        </h:panelGroup>
+
+    </h:form>
+
+    <p  style="font-size: 28px;
+        font-family: Sans-serif;
+        text-align:center;
+        font-weight: bold;
+       "
+
+    >Vendas</p>
+
+    <h:form id="formList">
+        <p:dataTable
+                value="#{vendaBean.vendas}"
+                var="v"
+                style="
+                width: 100%;
+            "
+        >
+
+            <p:column headerText="Cliente">
+                #{v.clienteId}
+            </p:column>
+
+            <p:column headerText="Produto">
+                #{v.produtoId}
+            </p:column>
+
+            <p:column headerText="Valor da Venda">
+                #{v.valorVendido}
+            </p:column>
+
+            <p:column headerText="Data da venda">
+                #{v.dataVenda}
+            </p:column>
+        </p:dataTable>
+    </h:form>
+
+    <p  style="font-size: 28px;
+        font-family: Sans-serif;
+        text-align:center;
+        font-weight: bold;
+       "
+
+    >Produtos</p>
+
+    <h:form id="formProdutos">
+        <p:dataTable
+                value="#{produtoBean.produtos}"
+                var="p"
+                style="
+                    width: 100%;
+                "
+        >
+
+            <p:column headerText="ID">
+                #{p.id}
+            </p:column>
+
+            <p:column headerText="Nome">
+                #{p.nome}
+            </p:column>
+
+            <p:column headerText="Descrição">
+                #{p.descricao}
+            </p:column>
+
+            <p:column headerText="Preço">
+                #{p.preco}
+            </p:column>
+
+            <p:column headerText="">
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</h:body>
+</html>

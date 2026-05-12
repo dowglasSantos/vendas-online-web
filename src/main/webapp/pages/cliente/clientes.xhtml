@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Clientes</title>
+</h:head>
+
+<h:body>
+    <p  style="font-size: 28px;
+        font-family: Sans-serif;
+        text-align:center;
+        font-weight: bold;
+       "
+
+    >Lista de Clientes</p>
+    <h:form id="formTabela">
+
+        <p:dataTable
+            value="#{clienteBean.clientes}"
+            var="c"
+            style="
+                width: 100%;
+            "
+        >
+
+            <p:column headerText="Nome">
+                #{c.nome}
+            </p:column>
+
+            <p:column headerText="Email">
+                #{c.email}
+            </p:column>
+
+            <p:column headerText="">
+
+                <p:commandButton value="Editar"
+                                 action="#{clienteBean.selecionarParaEditar(c)}"
+                                 update=":formEdit"/>
+
+                <p:commandButton
+                    value="Excluir"
+                    action="#{clienteBean.deletar(c)}"
+                    update="formTabela"
+                    onclick="return confirm('Tem certeza que deseja excluir?')"
+                    style="
+                        margin-left: 10px;
+                    "
+                />
+
+            </p:column>
+
+        </p:dataTable>
+    </h:form>
+
+    <h:form id="formEdit">
+
+        <h:panelGroup rendered="#{clienteBean.clienteSelecionado != null}" layout="block" style="margin-top:20px;">
+
+            <h3
+                style="font-size: 28px;
+                font-family: Sans-serif;
+                text-align:center;
+                font-weight: bold;"
+            >Editar Cliente</h3>
+
+            <p:inputText value="#{clienteBean.clienteSelecionado.nome}"
+                         placeholder="Nome"/>
+            <br/><br/>
+
+            <p:inputText value="#{clienteBean.clienteSelecionado.email}"
+                         placeholder="Email"/>
+            <br/><br/>
+
+            <p:commandButton value="Salvar"
+                             action="#{clienteBean.atualizar}"
+                             update=":formTabela :formEdit"/>
+
+        </h:panelGroup>
+
+    </h:form>
+</h:body>
+</html>
