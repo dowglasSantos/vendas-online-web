@@ -38,17 +38,6 @@
                 <p:commandButton value="Editar"
                                  action="#{clienteBean.selecionarParaEditar(c)}"
                                  update=":formEdit"/>
-
-                <p:commandButton
-                    value="Excluir"
-                    action="#{clienteBean.deletar(c)}"
-                    update="formTabela"
-                    onclick="return confirm('Tem certeza que deseja excluir?')"
-                    style="
-                        margin-left: 10px;
-                    "
-                />
-
             </p:column>
 
         </p:dataTable>

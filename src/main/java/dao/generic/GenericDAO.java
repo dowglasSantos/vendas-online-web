@@ -110,7 +110,7 @@ public abstract class GenericDAO<T extends Persistence> implements IGenericDAO<T
     @Override
     public void clearDataBase() throws ClearDataBase {
         em  = new PostgresSQL().getEntityManager();
-        String truncateQuery = "TRUNCATE TABLE tb_venda_item, tb_estoque, tb_venda, tb_produto, tb_cliente RESTART IDENTITY CASCADE";
+        String truncateQuery = "TRUNCATE TABLE tb_venda, tb_produto, tb_cliente RESTART IDENTITY CASCADE";
 
         try {
             em.getTransaction().begin();

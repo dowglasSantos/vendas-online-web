@@ -56,7 +56,7 @@ public class ClienteBean implements Serializable {
         }
     }
 
-    public void deletar(Cliente cliente) {
+    public void excluir(Cliente cliente) {
         try {
             clienteService.excluir(cliente.getId());
             clientes = clienteService.buscarTodos();
@@ -73,8 +73,8 @@ public class ClienteBean implements Serializable {
         clientes = clienteService.buscarTodos();
     }
 
-    public void selecionarParaEditar(Cliente cliente) {
-        this.clienteSelecionado = cliente;
+    public void selecionarParaEditar(Cliente clienteSelecionado) {
+        this.clienteSelecionado = clienteSelecionado;
     }
 
     // Getters and Setters
